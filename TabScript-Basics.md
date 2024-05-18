@@ -77,4 +77,11 @@ A list is used to store a set of related integer values, such as a the user's st
 
 An inventory is used to store positive, non-zero quantities of items. If an item's quantity ever reaches zero or less, it's automatically removed. We can create an inventory with the following: `(inventory "bag" "water" 2 "food" "battery" -2)`. Like the list, an item without a values will default to 0 but in this case, the item will be removed. The items "food" and "battery" will be removed because "food" defaults to 0 and "battery" is less than 0.
 
+## Inserting data
+```
+(insert <list|inventory> <item> <value>)
+```
+
+We can insert a new items in a list or inventory with the insert command. <value> can be omitted and it will default to 0. Keep in mind that the inventory will automatically remove items with a 0 or negative quantity.
+
 # Conditions
