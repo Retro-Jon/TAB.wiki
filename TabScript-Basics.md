@@ -43,8 +43,6 @@ What if we want to let the user write `I cast a fireball`? We can write `(begin 
 ### event
 Event blocks are executed only if the given condition evaluates to true. Events are processed every time the user provides input. An event block if defined as `(begin <scope> event <condition>)` where `<condition>` is the condition that enables the event to trigger.
 
-Conditions are covered in the Expressions page of the wiki.
-
 Here's an example event:
 ```
 (begin local event $health < 5)
