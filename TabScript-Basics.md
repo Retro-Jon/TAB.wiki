@@ -1,7 +1,7 @@
 TabScript is an interpreted language written with the purpose of simplifying the logic needed to write interactive fiction.
 
 # Statements
-A statement is written between parenthesis. Multiple commands can be used in a single statement with the '|' operator. If the command on the left returns 'false' or fails for any other reason, execution of the current statement stops and continues to the next statement.
+A statement is written between parenthesis. Multiple commands can be used in a single statement with the `|` operator. If the command on the left returns `false` or fails for any other reason, execution of the current statement stops and continues to the next statement.
 
 Statements cannot be nested, so anything resembling the following is invalid:
 `(say "Hello" | (say "Error"))`
@@ -12,7 +12,7 @@ Spaces are required between commands, values, and operators.
 Indentation is not required and is only recommended to aid readability.
 
 ## Sections
-In Tabscript, your code is divided into sections with `.section` followed by the name. At minimum, your code must have a start section, written as '.section start'. A section ends when another one begins and execution doesn't flow into the next defined section.
+In Tabscript, your code is divided into sections with `.section` followed by the name. At minimum, your code must have a start section, written as `.section start`. A section ends when another one begins and execution doesn't flow into the next defined section.
 
 ## Blocks
 Before writing statements, you must define a block within the section. Each block needs a scope, either `local` or `global`. Replace the `<scope>` in the examples with `local` or `global`. `local` is used for a block which only executes within the current section. `global` is used for a block that executes everywhere after TAB enters the section where it is defined. Blocks are ended with `(end)`.
@@ -59,7 +59,7 @@ To evaluate to the user's input, we can begin a statement with `case <pattern>` 
     (case "bye" "goodbye" | say "Until next time." | leave-dialogue)
 (end)
 ```
-# Data
+# User Data
 Let's assume that we're writing an RPG for the following sections.
 
 ## Item
@@ -83,5 +83,36 @@ An inventory is used to store positive, non-zero quantities of items. If an item
 ```
 
 We can insert a new items in a list or inventory with the insert command. <value> can be omitted and it will default to 0. Keep in mind that the inventory will automatically remove items with a 0 or negative quantity.
+
+## Removing data
+`(drop <list> <item>)` will remove `<item>` from `<list>`.
+
+`(drop <inventory> <item> <quantity>)` will remove the `<quantity>` of `<item>` from `<inventory>`.
+
+`(drop-all <list>)` will clear all items in `<list>`.
+
+`(drop-all <inventory> <item>)` will remove all of `<item>` from `<inventory>`.
+
+`(delete <data>)` will delete `<data>`. If we have an inventory called "bag", we can write `(delete "bag")` to delete the entire inventory from user data. We can delete any type of data including items, lists, and inventories.
+
+## Using data
+To substitute the value of a data entry, we can prefix the name of our data with `$`. Assuming we have the item name and want to print the value, we can write `(say "Hello $name")`. `$name` will be replaced by the value of `name`.
+
+To use a value in a list or inventory, we write `$<name>:<item>` where `<name>` is the name of the list or inventory and `<item>` is the specific piece of data.
+
+We can also use `$<name>` on its own where `<name>` is the name of a list or inventory to get the names of the items in the inventory.
+
+# Section Data
+Sometimes we need to temporarily store a value for performing calculations or other purposes.
+
+Variables are deleted after leaving the current section.
+
+## Creating a Variable
+
+To create a variable, we write `(create <name> <value>)` where `<name>` is the name of the variable and `<value>` is what is stored in the variable. `<value>` can be anything but keep in mind the use case. `<value>` cannot be omitted.
+
+## Using a Variable
+
+To use a variable, we write `@<name>` where `<name>` is the name of the variable. Let's say we have a variable named `result` and we want to print it. We can write `(say "@result")` to print the value of `result`.
 
 # Conditions
