@@ -1,8 +1,7 @@
 TabScript is an interpreted language written with the purpose of simplifying the logic needed to write interactive fiction.
 
 # Statements
-A statement is written between parenthesis.
-Multiple commands can be used in a single statement with the '|' operator. If the command on the left returns 'false' or fails for any other reason, execution of the current statement stops and continues to the next statement.
+A statement is written between parenthesis. Multiple commands can be used in a single statement with the '|' operator. If the command on the left returns 'false' or fails for any other reason, execution of the current statement stops and continues to the next statement.
 
 Statements cannot be nested, so anything resembling the following is invalid:
 `(say "Hello" | (say "Error"))`
@@ -14,11 +13,7 @@ Indentation is not required and is only recommended to aid readability.
 In Tabscript, your code is divided into sections with `.section` followed by the name. At minimum, your code must have a start section, written as '.section start'. A section ends when another one begins and execution doesn't flow into the next defined section.
 
 ## Blocks
-Before writing statements, you must define a block within the section.
-Each block needs a scope, either `local` or `global`. Replace the `<scope>` in the examples with `local` or `global`.
-`local` is used for a block which only executes within the current section.
-`global` is used for a block that executes everywhere after TAB enters the section.
-Blocks are ended with `(end)`.
+Before writing statements, you must define a block within the section. Each block needs a scope, either `local` or `global`. Replace the `<scope>` in the examples with `local` or `global`. `local` is used for a block which only executes within the current section. `global` is used for a block that executes everywhere after TAB enters the section where it is defined. Blocks are ended with `(end)`.
 
 Blocks cannot be nested, so anything resembling the following is invalid:
 ```
