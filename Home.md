@@ -1,3 +1,3 @@
 # Welcome to the TAB wiki!
-* Running an Adventure
-* Editing an Adventure
+* [Running an Adventure](https://github.com/Retro-Jon/TAB/wiki/Creating-a-New-Adventure)
+* [Editing an Adventure]
