@@ -6,6 +6,8 @@ A statement is written between parenthesis. Multiple commands can be used in a s
 Statements cannot be nested, so anything resembling the following is invalid:
 `(say "Hello" | (say "Error"))`
 
+Spaces are required between commands, values, and operators.
+
 # Code Structure
 Indentation is not required and is only recommended to aid readability.
 
@@ -57,3 +59,22 @@ To evaluate to the user's input, we can begin a statement with `case <pattern>` 
     (case "bye" "goodbye" | say "Until next time." | leave-dialogue)
 (end)
 ```
+# Data
+Let's assume that we're writing an RPG for the following sections.
+
+## Item
+`(item <name> <value>)`
+
+An item is used to store a single piece of data. If we want to store the user's health, we can write the statement `(item "health" 10)`. To store their character's class, we can write something like `(item "class" "wizard")`.
+
+## List
+`(list <name> <item> <value>)`
+
+A list is used to store a set of related integer values, such as a the user's stats. Here's an example: `(list "stats" "HP" 3 "MP" "XP")`. Notice how only "HP" has an integer written after it. This means that "MP" and "XP" will default to 0. A list item can also use negative integers.
+
+## Inventory
+`(inventory <name> <item> <quantity>)`
+
+An inventory is used to store positive, non-zero quantities of items. If an item's quantity ever reaches zero or less, it's automatically removed. We can create an inventory with the following: `(inventory "bag" "water" 2 "food" "battery" -2)`. Like the list, an item without a values will default to 0 but in this case, the item will be removed. The items "food" and "battery" will be removed because "food" defaults to 0 and "battery" is less than 0.
+
+# Conditions
